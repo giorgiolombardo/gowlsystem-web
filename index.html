@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>gOWLsys — Triage e supporto decisionale BYOD</title>
     <meta name="description" content="gOWLsys: strumento snello di triage e supporto decisionale BYOD per agronomi, service e tecnici. Diagnostica, operazioni di campo e QDC sui rilievi già acquisiti.">
-    <link rel="stylesheet" href="style.css?v=less-is-more-v10">
+    <link rel="stylesheet" href="style.css?v=less-is-more-v11">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = { corePlugins: { preflight: false } };
@@ -136,8 +136,8 @@
                             <p class="doc-sheet-note">Foglio 2 segue il Foglio 1 SOLO dopo prescrizione dell'agronomo.</p>
 
                             <figure class="doc-map-single doc-map-poi">
-                                <img src="assets/images/foglio2_poi_campo.jpg" alt="Ortofoto con griglia filari a passi di 5 e marker POI_campo della parcella Valchiara" width="1280" height="860" loading="lazy" decoding="async">
-                                <figcaption>Ortofoto · filari 5 / 10 / 15 / 20 / 25 · marker POI_campo</figcaption>
+                                <img src="assets/images/foglio2_poi_campo.jpg" alt="Ortofoto con griglia filari a passi di 5 e marker POI_campo per fallanze e pali della parcella Valchiara" width="1280" height="920" loading="lazy" decoding="async">
+                                <figcaption>Ortofoto · filari 5 / 10 / 15 / 20 / 25 / 30 / 35 · marker POI_campo</figcaption>
                             </figure>
 
                             <div class="doc-table-wrap">
@@ -153,27 +153,27 @@
                                     <tbody>
                                         <tr>
                                             <td>POI_campo_1</td>
-                                            <td>10</td>
+                                            <td>7</td>
                                             <td>Fallanza</td>
-                                            <td>Ceppo mancante sul filare</td>
+                                            <td>Ceppo mancante</td>
                                         </tr>
                                         <tr>
                                             <td>POI_campo_2</td>
-                                            <td>15</td>
+                                            <td>14</td>
+                                            <td>Palo rotto</td>
+                                            <td>Sostegno spezzato</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POI_campo_3</td>
+                                            <td>22</td>
                                             <td>Palo storto</td>
                                             <td>Allineamento da verificare</td>
                                         </tr>
                                         <tr>
-                                            <td>POI_campo_3</td>
-                                            <td>20</td>
-                                            <td>Fallanza</td>
-                                            <td>Tratto con bassa copertura</td>
-                                        </tr>
-                                        <tr>
                                             <td>POI_campo_4</td>
-                                            <td>25</td>
-                                            <td>Palo rotto</td>
-                                            <td>Sostegno da ripristinare</td>
+                                            <td>31</td>
+                                            <td>Fallanza + palo storto</td>
+                                            <td>Ceppo mancante e sostegno inclinato</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -191,79 +191,10 @@
 
                             <p class="doc-sheet-note">Foglio 3 segue il Foglio 1 SOLO dopo prescrizione dell'agronomo.</p>
 
-                            <dl class="doc-targa">
-                                <div><dt>Comune</dt><dd>Valchiara</dd></div>
-                                <div><dt>Foglio / Part.</dt><dd>12 / 48</dd></div>
-                                <div><dt>Superficie catastale</dt><dd>0,85 ha</dd></div>
-                                <div><dt>Sup. vitata</dt><dd>0,72 ha</dd></div>
-                                <div><dt>Forma di allevamento</dt><dd>Guyot</dd></div>
-                                <div><dt>Sesto</dt><dd>2,40 × 0,80 m</dd></div>
-                                <div><dt>Cultivar</dt><dd>Barbera</dd></div>
-                            </dl>
-
-                            <div class="doc-table-wrap">
-                                <table class="doc-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Data</th>
-                                            <th>Parcella</th>
-                                            <th>Prodotto / Intervento</th>
-                                            <th>Dose / ha</th>
-                                            <th>Quantità totale</th>
-                                            <th>Validazione</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>12/05/2026</td>
-                                            <td>Valchiara 12/48</td>
-                                            <td>Zolfo bagnabile</td>
-                                            <td>4,0 kg/ha</td>
-                                            <td>2,9 kg</td>
-                                            <td>Validato</td>
-                                        </tr>
-                                        <tr>
-                                            <td>28/05/2026</td>
-                                            <td>Valchiara 12/48</td>
-                                            <td>Rame idrossido</td>
-                                            <td>1,5 kg/ha</td>
-                                            <td>1,1 kg</td>
-                                            <td>Validato</td>
-                                        </tr>
-                                        <tr>
-                                            <td>16/06/2026</td>
-                                            <td>Valchiara 12/48</td>
-                                            <td>Spollonatura</td>
-                                            <td>1 passaggio</td>
-                                            <td>0,72 ha</td>
-                                            <td>Validato</td>
-                                        </tr>
-                                        <tr>
-                                            <td>04/07/2026</td>
-                                            <td>Valchiara 12/48</td>
-                                            <td>Concime fogliare</td>
-                                            <td>3,0 L/ha</td>
-                                            <td>2,2 L</td>
-                                            <td>Validato</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <div class="doc-riepilogo">
-                                <div>
-                                    <span>Superficie validata</span>
-                                    <strong>0,72 ha</strong>
-                                </div>
-                                <div>
-                                    <span>Data</span>
-                                    <strong>18/09/2026</strong>
-                                </div>
-                                <div class="doc-firma">
-                                    <span>Firma agronomo</span>
-                                    <strong>Validazione chiusa</strong>
-                                </div>
-                            </div>
+                            <figure class="doc-map-single doc-map-board">
+                                <img src="assets/images/foglio3_qdc_ufficio.jpg" alt="Foglio 3 QDC e ufficio: targa anagrafico-catastale Valchiara, registro operazioni e legenda archivio" width="1280" height="900" loading="lazy" decoding="async">
+                                <figcaption>Fac-simile QDC · targa catastale · legenda archivio</figcaption>
+                            </figure>
                             <p class="doc-legend"><strong>Legenda archivio:</strong> ogni riga è un intervento già registrato, con data, parcella, dose e validazione. Il fac-simile serve a compilare il QDC digitale senza celle vuote.</p>
                         </article>
                     </div>
