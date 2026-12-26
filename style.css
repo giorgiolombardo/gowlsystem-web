@@ -252,6 +252,64 @@ body {
 }
 
 /* Mission */
+.pillar-strip {
+    margin: -1.5rem 0 2.4rem;
+    padding: 1.15rem 0 1.2rem;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pillar-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem 1.15rem;
+}
+
+.pillar-item h2 {
+    margin: 0 0 0.28rem;
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.pillar-item p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+}
+
+.pillar-strip-close {
+    margin: 0.95rem 0 0;
+    color: var(--text-main);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+@media (max-width: 860px) {
+    .pillar-strip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .pillar-strip {
+        margin-top: -0.6rem;
+    }
+
+    .pillar-strip-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .pillar-strip-close {
+        text-align: left;
+    }
+}
+
 .mission-box {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
