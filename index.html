@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>gOWLsys — Triage e supporto decisionale BYOD</title>
     <meta name="description" content="gOWLsys: strumento snello di triage e supporto decisionale BYOD per agronomi, service e tecnici. Diagnostica, operazioni di campo e QDC sui rilievi già acquisiti.">
-    <link rel="stylesheet" href="style.css?v=less-is-more-v11">
+    <link rel="stylesheet" href="style.css?v=less-is-more-v13">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = { corePlugins: { preflight: false } };
@@ -120,7 +120,7 @@
                             </header>
 
                             <figure class="doc-map-single doc-map-board">
-                                <img src="assets/images/foglio1_diagnostica_triage.jpg?v=sat-ok" alt="Foglio 1 diagnostica e triage: targa catastale Valchiara, mappa PDC con griglia filari, mappa NDVI e tabella punti di controllo colorata" width="1152" height="864" loading="lazy" decoding="async">
+                                <img src="assets/images/foglio1_diagnostica_triage.jpg?v=pdc-3-v1" alt="Foglio 1 diagnostica e triage: targa catastale Valchiara, mappa PDC con griglia filari, mappa NDVI e tabella punti di controllo colorata" width="1152" height="864" loading="lazy" decoding="async">
                                 <figcaption>PDC e NDVI coerenti · tabella colorata · file .KMZ a corredo</figcaption>
                             </figure>
                         </article>
@@ -135,50 +135,10 @@
 
                             <p class="doc-sheet-note">Foglio 2 segue il Foglio 1 SOLO dopo prescrizione dell'agronomo.</p>
 
-                            <figure class="doc-map-single doc-map-poi">
-                                <img src="assets/images/foglio2_poi_campo.jpg" alt="Ortofoto con griglia filari a passi di 5 e marker POI_campo per fallanze e pali della parcella Valchiara" width="1280" height="920" loading="lazy" decoding="async">
-                                <figcaption>Ortofoto · filari 5 / 10 / 15 / 20 / 25 / 30 / 35 · marker POI_campo</figcaption>
+                            <figure class="doc-map-single doc-map-board">
+                                <img src="assets/images/foglio2_poi_campo.jpg?v=foglio2-board-v5" alt="Foglio 2 operazioni di campo: ortofoto con griglia filari, scala, rosa dei venti, marker POI_campo_1–4 e tabella intervento su F.7, F.14, F.22 e F.31" width="1422" height="900" loading="lazy" decoding="async">
+                                <figcaption>FOGLIO 2 · griglia filari passo 5 · scala 0–25–50 m · marker POI_campo · file .KMZ</figcaption>
                             </figure>
-
-                            <div class="doc-table-wrap">
-                                <table class="doc-table">
-                                    <thead>
-                                        <tr>
-                                            <th>POI</th>
-                                            <th>Filare</th>
-                                            <th>Tipo</th>
-                                            <th>Riscontro di campo</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>POI_campo_1</td>
-                                            <td>7</td>
-                                            <td>Fallanza</td>
-                                            <td>Ceppo mancante</td>
-                                        </tr>
-                                        <tr>
-                                            <td>POI_campo_2</td>
-                                            <td>14</td>
-                                            <td>Palo rotto</td>
-                                            <td>Sostegno spezzato</td>
-                                        </tr>
-                                        <tr>
-                                            <td>POI_campo_3</td>
-                                            <td>22</td>
-                                            <td>Palo storto</td>
-                                            <td>Allineamento da verificare</td>
-                                        </tr>
-                                        <tr>
-                                            <td>POI_campo_4</td>
-                                            <td>31</td>
-                                            <td>Fallanza + palo storto</td>
-                                            <td>Ceppo mancante e sostegno inclinato</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <p class="doc-legend">A corredo della griglia è incluso il file <strong>.KMZ</strong> con i marker <strong>POI_campo</strong> per lo smartphone. Nessun trattamento in questo foglio.</p>
                         </article>
 
                         <!-- SLIDE 3 -->
@@ -192,10 +152,74 @@
                             <p class="doc-sheet-note">Foglio 3 segue il Foglio 1 SOLO dopo prescrizione dell'agronomo.</p>
 
                             <figure class="doc-map-single doc-map-board">
-                                <img src="assets/images/foglio3_qdc_ufficio.jpg" alt="Foglio 3 QDC e ufficio: targa anagrafico-catastale Valchiara, registro operazioni e legenda archivio" width="1280" height="900" loading="lazy" decoding="async">
-                                <figcaption>Fac-simile QDC · targa catastale · legenda archivio</figcaption>
+                                <img src="assets/images/foglio3_qdc_ufficio.jpg?v=qdc-sync-v3" alt="Foglio 3 QDC elettronico: targa Valchiara foglio 12 particella 48 e tabella prodotti, dosi e note di prescrizione" width="1560" height="860" loading="lazy" decoding="async">
+                                <figcaption>Fac-simile QDC elettronico · targa catastale · stessa tabella della Diapo 2</figcaption>
                             </figure>
-                            <p class="doc-legend"><strong>Legenda archivio:</strong> ogni riga è un intervento già registrato, con data, parcella, dose e validazione. Il fac-simile serve a compilare il QDC digitale senza celle vuote.</p>
+
+                            <div class="doc-table-wrap">
+                                <table class="doc-table doc-table-qdc">
+                                    <thead>
+                                        <tr>
+                                            <th>POI / Zona</th>
+                                            <th>Filare</th>
+                                            <th>Prodotto / Formulato</th>
+                                            <th>Dose / ha</th>
+                                            <th>Quantità stimata</th>
+                                            <th>Stato / Verifica</th>
+                                            <th>Data intervento</th>
+                                            <th>Avversità / Finalità</th>
+                                            <th>Fase / Note prescrizione</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>POI_campo_1 · Fallanza</td>
+                                            <td>F.7</td>
+                                            <td>Zolfo bagnabile</td>
+                                            <td>4,0 kg/ha</td>
+                                            <td>0,72 kg</td>
+                                            <td>Prescritto</td>
+                                            <td>18/09/2026</td>
+                                            <td>Oidio · fitosanitario</td>
+                                            <td>Dopo prescrizione · verifica F.7</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POI_campo_2 · Palo rotto</td>
+                                            <td>F.14</td>
+                                            <td>Poltiglia Bordolese</td>
+                                            <td>2,0 kg/ha</td>
+                                            <td>0,36 kg</td>
+                                            <td>Prescritto</td>
+                                            <td>18/09/2026</td>
+                                            <td>Oidio · fitosanitario</td>
+                                            <td>Dopo prescrizione · verifica F.14</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POI_campo_3 · Palo storto</td>
+                                            <td>F.22</td>
+                                            <td>Folpet</td>
+                                            <td>1,5 kg/ha</td>
+                                            <td>0,27 kg</td>
+                                            <td>Prescritto</td>
+                                            <td>18/09/2026</td>
+                                            <td>Oidio · fitosanitario</td>
+                                            <td>Dopo prescrizione · verifica F.22</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POI_campo_4 · Fallanza + palo storto</td>
+                                            <td>F.31</td>
+                                            <td>Vivando</td>
+                                            <td>0,20 L/ha</td>
+                                            <td>0,036 L</td>
+                                            <td>Prescritto</td>
+                                            <td>18/09/2026</td>
+                                            <td>Oidio · fitosanitario</td>
+                                            <td>Dopo prescrizione · verifica F.31</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="doc-legend"><strong>Legenda archivio:</strong> stesse righe, prodotti e dosi della Diapo 2, estese con data, avversità e nota di prescrizione. La compilazione definitiva del QDC elettronico e la conformità normativa restano in capo all'agronomo / soggetto abilitato.</p>
                         </article>
                     </div>
 
@@ -287,9 +311,7 @@
 
         <footer class="site-footer">
             <p class="footer-identity">
-                <span>gOWLsys</span>
-                <span class="footer-dot" aria-hidden="true">•</span>
-                <span>Triage e supporto decisionale BYOD</span>
+                <span>© 2026 gOWLsys</span>
             </p>
         </footer>
     </div>

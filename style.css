@@ -1529,6 +1529,10 @@ body {
     font-size: 0.86rem;
 }
 
+.doc-table-qdc {
+    min-width: 1280px;
+}
+
 .doc-table th,
 .doc-table td {
     padding: 0.65rem 0.75rem;
