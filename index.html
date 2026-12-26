@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gOWLsys — Triage e supporto decisionale BYOD</title>
-    <meta name="description" content="gOWLsys: strumento snello di triage e supporto decisionale BYOD per agronomi, service e tecnici. Diagnostica, operazioni di campo e QDC sui rilievi già acquisiti.">
-    <link rel="stylesheet" href="style.css?v=less-is-more-v13">
+    <title>gOWLsys — Triage e supporto decisionale</title>
+    <meta name="description" content="gOWLsys: strumento di triage e supporto decisionale per agronomi, service e tecnici. Diagnostica, operazioni di campo e QDC sui rilievi già acquisiti.">
+    <link rel="stylesheet" href="style.css?v=less-is-more-v14">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = { corePlugins: { preflight: false } };
@@ -165,7 +165,7 @@
                         <button type="button" class="doc-dot" role="tab" aria-selected="false" aria-label="Foglio 3, QDC / Ufficio" data-goto="2"></button>
                     </div>
                 </div>
-                <p class="scope-note">Perimetro gOWLsys: elaborazione BYOD a supporto decisionale; prescrizioni, scelte di prodotto/dosi, esecuzione in campo e conformità del QDC restano di esclusiva competenza dell'agronomo e dell'operatore abilitato.</p>
+                <p class="scope-note">Perimetro gOWLsys: elaborazione sui rilievi già acquisiti a supporto decisionale; prescrizioni, scelte di prodotto/dosi, esecuzione in campo e conformità del QDC restano di esclusiva competenza dell'agronomo e dell'operatore abilitato.</p>
             </section>
 
             <section id="strumenti" class="optional-tools" aria-label="Strumenti opzionali">
@@ -184,7 +184,7 @@
                     <a class="btn btn-secondary" href="public/esempio-reale.html" target="_blank" rel="noopener noreferrer">Vedi un esempio reale</a>
                     <a class="btn btn-primary" href="#beta">Richiedi una prova</a>
                 </div>
-                <p class="cta-byod"><em>Elaborazione su rilievi già acquisiti (BYOD). Se ti serve il volo, collaboriamo con piloti partner.</em></p>
+                <p class="cta-note"><em>Elaborazione sui tuoi rilievi. Se ti serve il volo, collaboriamo con piloti partner.</em></p>
             </section>
             <!-- ACCESSO BETA -->
             <section id="beta" class="beta-section">
@@ -193,7 +193,7 @@
                     <h2>Richiedi una prova</h2>
                     <p>
                         Indica una parcella e i rilievi già disponibili.
-                        gOWLsys lavora in BYOD: partiamo dai tuoi dati, senza piattaforma da configurare.
+                        gOWLsys parte dai tuoi dati, senza piattaforma da configurare.
                     </p>
                     <ul class="beta-perks">
                         <li>Triage su una parcella reale</li>
@@ -256,7 +256,7 @@
         <div class="modal-panel servizi-dialog" id="servizi-dialog" role="dialog" aria-modal="true" aria-labelledby="servizi-dialog-title">
             <button type="button" class="modal-close" id="close-servizi-x" aria-label="Chiudi">×</button>
             <h2 id="servizi-dialog-title">Cosa include gOWLsys</h2>
-            <p class="servizi-intro">Il pacchetto base resta sui 3 fogli BYOD: diagnostica, campo e ufficio.</p>
+            <p class="servizi-intro">Il pacchetto base resta sui 3 report: diagnostica, campo e ufficio.</p>
             <ol class="servizi-list">
                 <li>
                     <button type="button" class="servizio-row" aria-expanded="false">
@@ -286,14 +286,14 @@
                     <button type="button" class="servizio-row" aria-expanded="false">
                         <span class="servizio-title"><strong>Lavoro sui tuoi rilievi</strong></span>
                     </button>
-                    <p class="servizio-text" hidden>Elaborazione BYOD sui dati già acquisiti. Se manca il volo, il rilievo può essere affidato a piloti partner.</p>
+                    <p class="servizio-text" hidden>Elaborazione sui dati già acquisiti. Se manca il volo, il rilievo può essere affidato a piloti partner.</p>
                 </li>
             </ol>
             <div class="servizi-optional">
                 <p class="servizi-optional-kicker">Su richiesta</p>
                 <p>Esportazione VRA — Conversione delle zone prescritte dall'agronomo in formati di scambio (es. Shapefile/GeoJSON/ISO-XML) solo dopo validazione e verifica di compatibilità operativa.</p>
             </div>
-            <p class="servizi-note">Il pacchetto base resta sui 3 fogli BYOD. Prova su una parcella o esempio reale: usa i pulsanti in fondo alla pagina.</p>
+            <p class="servizi-note">Il pacchetto base resta sui 3 report. Prova su una parcella o esempio reale: usa i pulsanti in fondo alla pagina.</p>
             <button type="button" class="btn btn-secondary servizi-close" id="close-servizi">Chiudi</button>
         </div>
     </div>
