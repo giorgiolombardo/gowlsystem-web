@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gOWLsystem — Intelligenza Geospaziale per la Gestione Agricola</title>
-    <meta name="description" content="Diagnostica Spettrale Integrata G5 (NDVI, GNDVI, NDRE, NDWI) e Macro-zonazione VRA continua per ISOBUS TASKDATA. Telerilevamento, conformità PAC/SRH01 e tutela peritale.">
-    <link rel="stylesheet" href="style.css?v=meteo-ops-v1">
+    <title>gOWLsys — Triage e supporto decisionale BYOD</title>
+    <meta name="description" content="gOWLsys: strumento snello di triage e supporto decisionale BYOD per agronomi, service e tecnici. Diagnostica, operazioni di campo e QDC sui rilievi già acquisiti.">
+    <link rel="stylesheet" href="style.css?v=less-is-more-v10">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = { corePlugins: { preflight: false } };
@@ -17,13 +17,13 @@
 <body>
     <div class="page-wrapper">
         <header class="site-header">
-            <a class="logo" href="#">g<span>OWL</span>system</a>
+            <a class="logo" href="#">g<span>OWL</span>sys</a>
             <nav class="nav-links" aria-label="Principale">
                 <a href="#mission">La Mission</a>
-                <a href="#metodo">Il Metodo</a>
-                <a href="#finestre-operative">Finestre Operative</a>
-                <a href="#viewer">Viewer &amp; Demo</a>
-                <a href="#beta">Accesso Beta</a>
+                <a href="#metodo">Il Pacchetto</a>
+                <a href="#strumenti" id="nav-meteo">Finestre Operative</a>
+                <a href="#strumenti" id="nav-vra">Mappa VRA</a>
+                <a href="#prova">Prova</a>
             </nav>
             <div class="badge-status">
                 <span class="status-dot" aria-hidden="true"></span>
@@ -34,162 +34,387 @@
         <main>
             <!-- HERO -->
             <section class="hero-section">
-                <h1>L'Intelligenza Geospaziale per la Gestione Agricola</h1>
-                <p class="subtitle">La piattaforma integrata che trasforma i dati da telerilevamento in decisioni operative, supporto burocratico e precisione in campo.</p>
+                <h1>Triage e supporto decisionale, sui tuoi dati</h1>
+                <p class="subtitle">gOWLsys è uno strumento snello BYOD per agronomi, service e tecnici: dai rilievi già acquisiti a tre fogli chiari per campo e ufficio.</p>
                 <div class="action-buttons">
-                    <a href="#metodo" class="btn btn-primary">Il Metodo</a>
-                    <button type="button" class="btn btn-servizi" id="open-servizi" aria-haspopup="dialog" aria-controls="servizi-dialog">SERVIZI &amp; SOLUZIONI</button>
-                    <a href="#viewer" class="btn btn-secondary">Apri Viewer &amp; Demo</a>
+                    <a href="#metodo" class="btn btn-primary">Vedi il pacchetto</a>
+                    <button type="button" class="btn btn-servizi" id="open-servizi" aria-haspopup="dialog" aria-controls="servizi-dialog">Cosa include</button>
+                    <a href="#prova" class="btn btn-secondary">Provalo su un vigneto</a>
                 </div>
             </section>
 
             <!-- MISSION -->
             <section id="mission" class="mission-box">
-                <h2>La Mission di gOWLsystem</h2>
+                <h2>La Mission di gOWLsys</h2>
                 <p>
-                    gOWLsystem nasce per semplificare e rendere accessibile l'agricoltura di precisione,
-                    unendo analisi territoriale geospaziale e operatività quotidiana in campo.
-                    La missione è eliminare le complessità di conversione dei dati: dai rilievi aerei e satellitari
-                    a prescrizioni agronomiche chiare, standardizzate e pronte per macchinari a rateo variabile,
-                    con tracciabilità documentale e tutela peritale.
+                    gOWLsys aiuta a leggere un vigneto e a decidere dove intervenire,
+                    senza trasformare il lavoro in una piattaforma complessa.
+                    Parti dai rilievi che hai già: targa, mappe, punti di controllo,
+                    carichi di campo e registro per il QDC. Un flusso corto, leggibile
+                    e pronto da portare in campo o in ufficio.
                 </p>
             </section>
 
-            <!-- IL METODO -->
-            <section id="metodo" class="metodo-section">
-                <header class="section-head">
-                    <h2 class="section-title">Il Metodo</h2>
-                    <p class="section-lead">Tre passaggi sulla stessa base georeferenziata: dal rilievo alla macchina.</p>
-                </header>
-
-                <div class="pipeline-split">
-                    <div class="info-grid metodo-grid">
-                        <article class="info-card">
-                            <span class="card-kicker">01</span>
-                            <h3>Il Rilievo</h3>
-                            <p>Acquisizione multispettrale UAV ad alta risoluzione (RGB e multispettrale) per una base georeferenziata affidabile.</p>
-                        </article>
-                        <article class="info-card">
-                            <span class="card-kicker">02</span>
-                            <h3>Macro-zonazione continua</h3>
-                            <p>Poligoni VRA continui (Verde Scuro / Verde Chiaro / Rosso) per una guida fluida e senza strappi delle macchine a rateo variabile. Fallanze fuori dal layer di dose — modulo POI dedicato.</p>
-                        </article>
-                        <article class="info-card">
-                            <span class="card-kicker">03</span>
-                            <h3>Esecuzione in Campo</h3>
-                            <p>Export ISOBUS ISO-XML TASKDATA e mappe VRA per terminali, più Scheda Operatore di Cantiere in 1 pagina.</p>
-                        </article>
-                    </div>
-
-                    <!-- Console Madre: colonna destra, affiancata ai tre passaggi -->
-                    <figure class="console-window">
-                        <div class="console-window-bar">
-                            <span class="console-dots" aria-hidden="true">
-                                <span class="dot dot-red"></span>
-                                <span class="dot dot-yellow"></span>
-                                <span class="dot dot-green"></span>
-                            </span>
-                            <span class="console-window-title">gOWLsystem — Console Madre v2.4 (Vault Locale / Multi-Sensore)</span>
-                        </div>
-                        <div class="console-window-stage">
-                            <img
-                                src="assets/images/gowlsystem_console_madre.jpg"
-                                alt="Console Madre gOWLsystem: ortofoto del vigneto, legenda dei layer e parametri di impianto per la prescrizione VRA."
-                                width="1024"
-                                height="640"
-                                loading="lazy"
-                                decoding="async"
-                            >
-                        </div>
-                        <figcaption class="console-window-caption">
-                            <h3>Console di Controllo Geospaziale &amp; VRA</h3>
-                            <p>Ambiente integrato per la gestione dei layer multispettrali (RGB, DTM, DSM, NDVI/NDRE), la segmentazione delle chiome e il calcolo dei parametri di impianto (interfila e interceppo) per la generazione automatizzata dei pacchetti di prescrizione VRA e dei report ufficiali.</p>
-                        </figcaption>
-                    </figure>
+            <section id="valore" class="value-section" aria-label="Valore del servizio">
+                <div class="value-grid">
+                    <article class="value-card">
+                        <h3>Supporto decisionale e meno tempo in campo</h3>
+                        <p>Triage iniziale e punti di controllo ordinati per far concentrare l'agronomo dove serve davvero.</p>
+                    </article>
+                    <article class="value-card">
+                        <h3>Supporto alle operazioni di campo</h3>
+                        <p>Griglia POI, .KMZ per telefono e tabelle di carico operative (solo dopo prescrizione dell'agronomo).</p>
+                    </article>
+                    <article class="value-card">
+                        <h3>Archivio e QDC digitale in ufficio</h3>
+                        <p>Fac-simile ordinato per raccogliere gli esiti e velocizzare la compilazione del QDC.</p>
+                    </article>
+                    <article class="value-card value-card-optional">
+                        <p class="value-badge">Su richiesta</p>
+                        <h3>Dati VRA (su richiesta)</h3>
+                        <p>Conversione e allineamento di zone/export (inclusi flussi da suite terze come DJI Terra o SmartFarm, previa verifica di formato e compatibilità macchina).</p>
+                    </article>
                 </div>
-
-                <section class="g5-showcase-container" id="showcase-mappe" aria-label="Showcase Diagnostica Spettrale Integrata G5 e Macro-zonazione VRA">
-                    <div class="g5-map-column">
-                        <div class="g5-map-card">
-                            <figure class="is-active" id="panel-diagnostica" role="tabpanel" aria-labelledby="tab-diagnostica">
-                                <picture>
-                                    <source srcset="public/showcase/diagnostica_spettrale/Diagnostica_Spettrale_Integrata_G5.webp" type="image/webp">
-                                    <img
-                                        src="public/showcase/diagnostica_spettrale/Diagnostica_Spettrale_Integrata_G5.png"
-                                        alt="Diagnostica Spettrale Integrata G5 — quadro 2×2 NDVI, GNDVI, NDRE, NDWI"
-                                        width="2223"
-                                        height="1764"
-                                        loading="eager"
-                                        decoding="async"
-                                    >
-                                </picture>
-                            </figure>
-                            <figure id="panel-vra" role="tabpanel" aria-labelledby="tab-vra" hidden>
-                                <picture>
-                                    <source srcset="public/showcase/map_macrozone_vra.webp?v=3class" type="image/webp">
-                                    <img
-                                        src="public/showcase/map_macrozone_vra.png?v=3class"
-                                        alt="Macro-zonazione VRA G4 a tre classi continue Verde Scuro, Verde Chiaro e Rosso"
-                                        width="1919"
-                                        height="1154"
-                                        loading="lazy"
-                                        decoding="async"
-                                    >
-                                </picture>
-                            </figure>
-                        </div>
-                    </div>
-
-                    <div class="g5-info-column">
-                        <div class="g5-header">
-                            <h2>Showcase demo — report reale G5</h2>
-                            <span class="badge">GATE 5 · LIVE</span>
-                        </div>
-
-                        <p class="g5-description">
-                            Due strati convalidati dalla pipeline: Diagnostica Spettrale Integrata G5 (NDVI, GNDVI, NDRE, NDWI) e Macro-Zonazione Vettoriale Continua VRA ottimizzata per terminali ISOBUS (ISO-XML TASKDATA) — guida fluida, senza micro-pixel.
-                        </p>
-
-                        <div class="g5-controls" role="tablist" aria-label="Seleziona mappa dimostrativa">
-                            <button type="button" class="g5-pill is-active" role="tab" aria-selected="true" aria-controls="panel-diagnostica" id="tab-diagnostica" data-panel="diagnostica">
-                                Diagnostica Spettrale G5
-                            </button>
-                            <button type="button" class="g5-pill" role="tab" aria-selected="false" aria-controls="panel-vra" id="tab-vra" data-panel="vra">
-                                Macro-VRA G4
-                            </button>
-                        </div>
-
-                        <div class="g5-legend-box">
-                            <div class="g5-legend is-active" data-panel="diagnostica">
-                                <p class="fig-kicker">Tab 1 · G5</p>
-                                <h3>Diagnostica Spettrale G5</h3>
-                                <p>Quadro 2×2 a quattro indici: Vigore/Biomassa (NDVI), Clorofilla (GNDVI), Salute Red Edge (NDRE), Stress Idrico (NDWI).</p>
-                                <ul class="showcase-legend showcase-legend--spectral" aria-label="Indici spettrali">
-                                    <li><span class="swatch spectral-ndvi"></span>NDVI — Vigore / Biomassa</li>
-                                    <li><span class="swatch spectral-gndvi"></span>GNDVI — Clorofilla</li>
-                                    <li><span class="swatch spectral-ndre"></span>NDRE — Red Edge</li>
-                                    <li><span class="swatch spectral-ndwi"></span>NDWI — Stress Idrico</li>
-                                </ul>
-                            </div>
-                            <div class="g5-legend" data-panel="vra" hidden>
-                                <p class="fig-kicker">Tab 2</p>
-                                <h3>Macro-VRA G4</h3>
-                                <p>Mappa vettoriale continua a 3 classi per spandiconcime e irroratrici ISOBUS — export ISO-XML TASKDATA, senza micro-pixel.</p>
-                                <ul class="showcase-legend" aria-label="Palette agronomica">
-                                    <li><span class="swatch alto"></span>Verde Scuro — Alto vigore</li>
-                                    <li><span class="swatch medio"></span>Verde Chiaro — Medio / Target</li>
-                                    <li><span class="swatch basso"></span>Rosso — Basso vigore / Stress</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
             </section>
 
+            <!-- IL PACCHETTO -->
+            <section id="metodo" class="metodo-section">
+                <header class="section-head">
+                    <h2 class="section-title">Il pacchetto in tre fogli</h2>
+                    <p class="section-lead">Diagnostica, campo e ufficio sulla stessa parcella. Scorri le anteprime.</p>
+                    <p class="section-scope">Supporto alle decisioni dell'agronomo, raggruppamento dati e semplificazione operativa. I fogli 2 e 3 (Operazioni di campo e QDC / Ufficio) seguono il Foglio 1 SOLO dopo prescrizione dell'agronomo.</p>
+                </header>
 
-            <!-- FINESTRE OPERATIVE (Meteo-VRA) -->
+                <div class="info-grid metodo-grid">
+                    <article class="info-card">
+                        <span class="card-kicker">01</span>
+                        <h3>Diagnostica e triage</h3>
+                        <p>Targa catastale, mappe di orientamento e vigore, punti di controllo colorati per classe.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-kicker">02</span>
+                        <h3>Operazioni di campo</h3>
+                        <p>Griglia su ortofoto, filari a passi di 5 e punti di campo per fallanze e pali.</p>
+                    </article>
+                    <article class="info-card">
+                        <span class="card-kicker">03</span>
+                        <h3>QDC e ufficio</h3>
+                        <p>Registro storico delle operazioni e fac-simile per la compilazione del QDC digitale.</p>
+                    </article>
+                </div>
+
+                <div class="doc-carousel" id="doc-carousel" tabindex="0" aria-roledescription="carosello" aria-label="Pacchetto documentale gOWLsys">
+                    <div class="doc-carousel-toolbar">
+                        <button type="button" class="doc-nav" id="doc-prev" aria-controls="doc-track" aria-label="Foglio precedente">←</button>
+                        <p class="doc-counter" id="doc-counter" aria-live="polite">1 / 3</p>
+                        <button type="button" class="doc-nav" id="doc-next" aria-controls="doc-track" aria-label="Foglio successivo">→</button>
+                    </div>
+
+                    <div class="doc-track" id="doc-track">
+                        <!-- SLIDE 1 -->
+                        <article class="doc-slide is-active" data-slide="0" aria-hidden="false">
+                            <header class="doc-sheet-head">
+                                <p class="doc-kicker">Foglio 1</p>
+                                <h3>DIAGNOSTICA E TRIAGE</h3>
+                                <p>Targa catastale, mappe PDC e NDVI, tabella colorata · Valchiara foglio 12 part. 48</p>
+                            </header>
+
+                            <figure class="doc-map-single doc-map-board">
+                                <img src="assets/images/foglio1_diagnostica_triage.jpg" alt="Foglio 1 diagnostica e triage: targa catastale Valchiara, mappa PDC con griglia filari, mappa NDVI e tabella punti di controllo colorata" width="1152" height="864" loading="lazy" decoding="async">
+                                <figcaption>PDC e NDVI coerenti · tabella colorata · file .KMZ a corredo</figcaption>
+                            </figure>
+                        </article>
+
+                        <!-- SLIDE 2 -->
+                        <article class="doc-slide" data-slide="1" hidden aria-hidden="true">
+                            <header class="doc-sheet-head">
+                                <p class="doc-kicker">Foglio 2</p>
+                                <h3>OPERAZIONI DI CAMPO</h3>
+                                <p>Griglia su ortofoto e punti di campo · Valchiara foglio 12 part. 48 · 0,72 ha vitati</p>
+                            </header>
+
+                            <p class="doc-sheet-note">Foglio 2 segue il Foglio 1 SOLO dopo prescrizione dell'agronomo.</p>
+
+                            <figure class="doc-map-single doc-map-poi">
+                                <img src="assets/images/foglio2_poi_campo.jpg" alt="Ortofoto con griglia filari a passi di 5 e marker POI_campo della parcella Valchiara" width="1280" height="860" loading="lazy" decoding="async">
+                                <figcaption>Ortofoto · filari 5 / 10 / 15 / 20 / 25 · marker POI_campo</figcaption>
+                            </figure>
+
+                            <div class="doc-table-wrap">
+                                <table class="doc-table">
+                                    <thead>
+                                        <tr>
+                                            <th>POI</th>
+                                            <th>Filare</th>
+                                            <th>Tipo</th>
+                                            <th>Riscontro di campo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>POI_campo_1</td>
+                                            <td>10</td>
+                                            <td>Fallanza</td>
+                                            <td>Ceppo mancante sul filare</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POI_campo_2</td>
+                                            <td>15</td>
+                                            <td>Palo storto</td>
+                                            <td>Allineamento da verificare</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POI_campo_3</td>
+                                            <td>20</td>
+                                            <td>Fallanza</td>
+                                            <td>Tratto con bassa copertura</td>
+                                        </tr>
+                                        <tr>
+                                            <td>POI_campo_4</td>
+                                            <td>25</td>
+                                            <td>Palo rotto</td>
+                                            <td>Sostegno da ripristinare</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="doc-legend">A corredo della griglia è incluso il file <strong>.KMZ</strong> con i marker <strong>POI_campo</strong> per lo smartphone. Nessun trattamento in questo foglio.</p>
+                        </article>
+
+                        <!-- SLIDE 3 -->
+                        <article class="doc-slide" data-slide="2" hidden aria-hidden="true">
+                            <header class="doc-sheet-head">
+                                <p class="doc-kicker">Foglio 3</p>
+                                <h3>QDC / UFFICIO</h3>
+                                <p>Registro storico operazioni · compilazione QDC digitale</p>
+                            </header>
+
+                            <p class="doc-sheet-note">Foglio 3 segue il Foglio 1 SOLO dopo prescrizione dell'agronomo.</p>
+
+                            <dl class="doc-targa">
+                                <div><dt>Comune</dt><dd>Valchiara</dd></div>
+                                <div><dt>Foglio / Part.</dt><dd>12 / 48</dd></div>
+                                <div><dt>Superficie catastale</dt><dd>0,85 ha</dd></div>
+                                <div><dt>Sup. vitata</dt><dd>0,72 ha</dd></div>
+                                <div><dt>Forma di allevamento</dt><dd>Guyot</dd></div>
+                                <div><dt>Sesto</dt><dd>2,40 × 0,80 m</dd></div>
+                                <div><dt>Cultivar</dt><dd>Barbera</dd></div>
+                            </dl>
+
+                            <div class="doc-table-wrap">
+                                <table class="doc-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Data</th>
+                                            <th>Parcella</th>
+                                            <th>Prodotto / Intervento</th>
+                                            <th>Dose / ha</th>
+                                            <th>Quantità totale</th>
+                                            <th>Validazione</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>12/05/2026</td>
+                                            <td>Valchiara 12/48</td>
+                                            <td>Zolfo bagnabile</td>
+                                            <td>4,0 kg/ha</td>
+                                            <td>2,9 kg</td>
+                                            <td>Validato</td>
+                                        </tr>
+                                        <tr>
+                                            <td>28/05/2026</td>
+                                            <td>Valchiara 12/48</td>
+                                            <td>Rame idrossido</td>
+                                            <td>1,5 kg/ha</td>
+                                            <td>1,1 kg</td>
+                                            <td>Validato</td>
+                                        </tr>
+                                        <tr>
+                                            <td>16/06/2026</td>
+                                            <td>Valchiara 12/48</td>
+                                            <td>Spollonatura</td>
+                                            <td>1 passaggio</td>
+                                            <td>0,72 ha</td>
+                                            <td>Validato</td>
+                                        </tr>
+                                        <tr>
+                                            <td>04/07/2026</td>
+                                            <td>Valchiara 12/48</td>
+                                            <td>Concime fogliare</td>
+                                            <td>3,0 L/ha</td>
+                                            <td>2,2 L</td>
+                                            <td>Validato</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="doc-riepilogo">
+                                <div>
+                                    <span>Superficie validata</span>
+                                    <strong>0,72 ha</strong>
+                                </div>
+                                <div>
+                                    <span>Data</span>
+                                    <strong>18/09/2026</strong>
+                                </div>
+                                <div class="doc-firma">
+                                    <span>Firma agronomo</span>
+                                    <strong>Validazione chiusa</strong>
+                                </div>
+                            </div>
+                            <p class="doc-legend"><strong>Legenda archivio:</strong> ogni riga è un intervento già registrato, con data, parcella, dose e validazione. Il fac-simile serve a compilare il QDC digitale senza celle vuote.</p>
+                        </article>
+                    </div>
+
+                    <div class="doc-dots" role="tablist" aria-label="Fogli del pacchetto">
+                        <button type="button" class="doc-dot is-active" role="tab" aria-selected="true" aria-label="Foglio 1, Diagnostica e triage" data-goto="0"></button>
+                        <button type="button" class="doc-dot" role="tab" aria-selected="false" aria-label="Foglio 2, Operazioni di campo" data-goto="1"></button>
+                        <button type="button" class="doc-dot" role="tab" aria-selected="false" aria-label="Foglio 3, QDC e ufficio" data-goto="2"></button>
+                    </div>
+                </div>
+                <p class="scope-note">Perimetro gOWLsys: elaborazione BYOD a supporto decisionale; prescrizioni, scelte di prodotto/dosi, esecuzione in campo e conformità del QDC restano di esclusiva competenza dell'agronomo e dell'operatore abilitato.</p>
+            </section>
+
+            <section id="strumenti" class="optional-tools" aria-label="Strumenti opzionali">
+                <p class="optional-kicker">Strumenti opzionali · su richiesta</p>
+                <div class="optional-actions">
+                    <button type="button" class="btn btn-secondary" id="open-meteo-tool" aria-haspopup="dialog" aria-controls="meteo-tool-dialog">Finestre Operative &amp; Forecast</button>
+                    <button type="button" class="btn btn-secondary" id="open-vra-tool" aria-haspopup="dialog" aria-controls="vra-tool-dialog">Mappa VRA</button>
+                </div>
+            </section>
+
+            <!-- CTA PROVA -->
+            <section id="prova" class="cta-prova">
+                <h2>Vuoi provarlo su un tuo vigneto?</h2>
+                <p>Scrivi per una prova su una parcella o per vedere un esempio reale.</p>
+                <div class="cta-prova-actions">
+                    <a class="btn btn-secondary" href="public/esempio-reale.html" target="_blank" rel="noopener noreferrer">Vedi un esempio reale</a>
+                    <a class="btn btn-primary" href="#beta">Richiedi una prova</a>
+                </div>
+                <p class="cta-byod"><em>Elaborazione su rilievi già acquisiti (BYOD). Se ti serve il volo, collaboriamo con piloti partner.</em></p>
+            </section>
+            <!-- ACCESSO BETA -->
+            <section id="beta" class="beta-section">
+                <div class="beta-header">
+                    <span class="badge-beta">PROVA SU PARCELLA</span>
+                    <h2>Richiedi una prova</h2>
+                    <p>
+                        Indica una parcella e i rilievi già disponibili.
+                        gOWLsys lavora in BYOD: partiamo dai tuoi dati, senza piattaforma da configurare.
+                    </p>
+                    <ul class="beta-perks">
+                        <li>Triage su una parcella reale</li>
+                        <li>Pacchetto in tre fogli: diagnostica, campo, ufficio</li>
+                        <li>File KMZ per lo smartphone a corredo delle mappe</li>
+                    </ul>
+                </div>
+
+                <form
+                    id="beta-form"
+                    class="beta-form"
+                    action="https://formspree.io/f/xnpndrrb"
+                    method="POST"
+                >
+                    <div class="form-group">
+                        <label for="email">Email di contatto *</label>
+                        <input type="email" id="email" name="email" placeholder="nome@studio.it" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profession">Professione *</label>
+                        <select id="profession" name="profession" required>
+                            <option value="" disabled selected>Seleziona il tuo profilo</option>
+                            <option value="Agronomo / Consulente">Agronomo / Consulente</option>
+                            <option value="Viticoltore / Azienda Agricola">Viticoltore / Azienda Agricola</option>
+                            <option value="Specialista GIS / Droni">Specialista GIS / Droni</option>
+                            <option value="Studente / Ricercatore">Studente / Ricercatore</option>
+                            <option value="Altro">Altro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivation">Parcella e rilievi disponibili</label>
+                        <textarea id="motivation" name="motivation" rows="3" placeholder="Comune, superficie e tipo di rilievo già acquisito (facoltativo)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expectations">Cosa vuoi verificare</label>
+                        <textarea id="expectations" name="expectations" rows="3" placeholder="Triage, operazioni di campo o QDC (facoltativo)"></textarea>
+                    </div>
+
+                    <p id="beta-status" class="form-status" hidden></p>
+
+                    <button type="submit" id="beta-submit" class="btn-submit">
+                        <span class="btn-label">Invia la richiesta di prova</span>
+                        <span class="btn-loading" hidden>Invio in corso…</span>
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-identity">
+                <span>gOWLsys</span>
+                <span class="footer-dot" aria-hidden="true">•</span>
+                <span>Triage e supporto decisionale BYOD</span>
+            </p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="servizi-overlay" hidden>
+        <div class="modal-panel servizi-dialog" id="servizi-dialog" role="dialog" aria-modal="true" aria-labelledby="servizi-dialog-title">
+            <button type="button" class="modal-close" id="close-servizi-x" aria-label="Chiudi">×</button>
+            <h2 id="servizi-dialog-title">Cosa include gOWLsys</h2>
+            <p class="servizi-intro">Il pacchetto base resta sui 3 fogli BYOD: diagnostica, campo e ufficio.</p>
+            <ol class="servizi-list">
+                <li>
+                    <button type="button" class="servizio-row" aria-expanded="false">
+                        <span class="servizio-title"><strong>Diagnostica e triage</strong></span>
+                    </button>
+                    <p class="servizio-text" hidden>Targa catastale, mappe di orientamento e vigore, punti di controllo per decidere dove andare prima.</p>
+                </li>
+                <li>
+                    <button type="button" class="servizio-row" aria-expanded="false">
+                        <span class="servizio-title"><strong>Mappe PDC e file KMZ</strong></span>
+                    </button>
+                    <p class="servizio-text" hidden>Punti di controllo colorati per classe, con file KMZ da aprire sullo smartphone in campo.</p>
+                </li>
+                <li>
+                    <button type="button" class="servizio-row" aria-expanded="false">
+                        <span class="servizio-title"><strong>Operazioni di campo</strong></span>
+                    </button>
+                    <p class="servizio-text" hidden>Griglia su ortofoto, filari a passi di 5 e marker POI_campo per fallanze e pali, con file KMZ per lo smartphone.</p>
+                </li>
+                <li>
+                    <button type="button" class="servizio-row" aria-expanded="false">
+                        <span class="servizio-title"><strong>QDC e archivio ufficio</strong></span>
+                    </button>
+                    <p class="servizio-text" hidden>Registro storico delle operazioni e fac-simile per compilare il QDC digitale.</p>
+                </li>
+                <li>
+                    <button type="button" class="servizio-row" aria-expanded="false">
+                        <span class="servizio-title"><strong>Lavoro sui tuoi rilievi</strong></span>
+                    </button>
+                    <p class="servizio-text" hidden>Elaborazione BYOD sui dati già acquisiti. Se manca il volo, il rilievo può essere affidato a piloti partner.</p>
+                </li>
+            </ol>
+            <div class="servizi-optional">
+                <p class="servizi-optional-kicker">Su richiesta</p>
+                <p>Esportazione VRA — Conversione delle zone prescritte dall'agronomo in formati di scambio (es. Shapefile/GeoJSON/ISO-XML) solo dopo validazione e verifica di compatibilità operativa.</p>
+            </div>
+            <p class="servizi-note">Il pacchetto base resta sui 3 fogli BYOD. Prova su una parcella o esempio reale: usa i pulsanti in fondo alla pagina.</p>
+            <button type="button" class="btn btn-secondary servizi-close" id="close-servizi">Chiudi</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay tool-overlay" id="meteo-tool-overlay" hidden>
+        <div class="modal-panel tool-panel" id="meteo-tool-dialog" role="dialog" aria-modal="true" aria-labelledby="meteo-title">
+            <button type="button" class="modal-close" id="close-meteo-tool-x" aria-label="Chiudi">×</button>
+            <p class="optional-kicker">Strumento opzionale · su richiesta</p>
             <section id="finestre-operative" class="py-12 bg-gray-900 border-t border-emerald-500/20" data-meteo-widget>
-              <div class="max-w-6xl mx-auto px-4">
+                <div class="max-w-6xl mx-auto px-4">
                 <div class="text-center mb-6">
                   <span class="text-emerald-400 text-xs font-semibold uppercase tracking-wider">Meteo-VRA &amp; Trattamenti</span>
                   <h2 id="meteo-title" class="text-2xl font-bold text-white mt-1">Finestre Operative &amp; Forecast</h2>
@@ -337,15 +562,19 @@
                 
               </div>
             </section>
+        </div>
+    </div>
 
-            <script src="meteo-widget.js?v=6" defer></script>
-
+    <div class="modal-overlay tool-overlay" id="vra-tool-overlay" hidden>
+        <div class="modal-panel tool-panel" id="vra-tool-dialog" role="dialog" aria-modal="true" aria-labelledby="vra-tool-title">
+            <button type="button" class="modal-close" id="close-vra-tool-x" aria-label="Chiudi">×</button>
+            <p class="optional-kicker">Strumento opzionale · su richiesta</p>
             <!-- VIEWER & DEMO (Ardilla Violeta) -->
             <section id="viewer" class="video-section">
                 <header class="section-head">
-                    <h2 class="section-title">Viewer &amp; Demo</h2>
+                    <h2 class="section-title" id="vra-tool-title">Mappa VRA</h2>
                     <p class="section-lead">
-                        Demo del Viewer gOWLsystem su appezzamento di riferimento
+                        Strumento opzionale su richiesta: demo del Viewer gOWLsystem su appezzamento di riferimento
                         <a href="https://ardillavioleta.es/tools" target="_blank" rel="noopener noreferrer">Ardilla Violeta</a>: validazione geometrie, zone VRA e dosi prima dell’uso in campo.
                     </p>
                 </header>
@@ -366,165 +595,10 @@
                     <a href="#beta" class="btn btn-secondary">Richiedi accesso Beta Viewer</a>
                 </div>
             </section>
-
-            <!-- ACCESSO BETA -->
-            <section id="beta" class="beta-section">
-                <div class="beta-header">
-                    <span class="badge-beta">BETA VIEWER PROGRAM</span>
-                    <h2>Richiedi l'accesso Beta</h2>
-                    <p>
-                        Unisciti al programma di test anticipato per il Viewer gOWLsystem.
-                        Carica e verifica mappe VRA (ZIP, KMZ, KML, GeoJSON) in ambiente web prima dell’operatività.
-                    </p>
-                    <ul class="beta-perks">
-                        <li>Upload e controllo nativo file VRA</li>
-                        <li>Verifica preventiva di geometrie e dosi target</li>
-                        <li>Canale di feedback diretto sulla roadmap</li>
-                    </ul>
-                </div>
-
-                <form
-                    id="beta-form"
-                    class="beta-form"
-                    action="https://formspree.io/f/xnpndrrb"
-                    method="POST"
-                >
-                    <div class="form-group">
-                        <label for="email">Email di contatto *</label>
-                        <input type="email" id="email" name="email" placeholder="nome@studio.it" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="profession">Professione *</label>
-                        <select id="profession" name="profession" required>
-                            <option value="" disabled selected>Seleziona il tuo profilo</option>
-                            <option value="Agronomo / Consulente">Agronomo / Consulente</option>
-                            <option value="Viticoltore / Azienda Agricola">Viticoltore / Azienda Agricola</option>
-                            <option value="Specialista GIS / Droni">Specialista GIS / Droni</option>
-                            <option value="Studente / Ricercatore">Studente / Ricercatore</option>
-                            <option value="Altro">Altro</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="motivation">Nota motivazionale</label>
-                        <textarea id="motivation" name="motivation" rows="3" placeholder="Perché vuoi testare gOWLsystem? (facoltativo)"></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="expectations">Feedback / Aspettative</label>
-                        <textarea id="expectations" name="expectations" rows="3" placeholder="Cosa vorresti risolvere con VRA o GIS? (facoltativo)"></textarea>
-                    </div>
-
-                    <p id="beta-status" class="form-status" hidden></p>
-
-                    <button type="submit" id="beta-submit" class="btn-submit">
-                        <span class="btn-label">Ottieni l'accesso prioritario Beta</span>
-                        <span class="btn-loading" hidden>Invio in corso…</span>
-                    </button>
-                </form>
-            </section>
-        </main>
-
-        <footer class="site-footer">
-            <p class="footer-identity">
-                <span>© 2026 Giorgio Lombardo</span>
-                <span class="footer-dot" aria-hidden="true">•</span>
-                <a href="mailto:info@gowlsystem.com">info@gowlsystem.com</a>
-            </p>
-            <nav class="footer-social" aria-label="Profili professionali">
-                <a href="https://linkedin.com/in/giorgio-lombardo-796751362" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                        <path d="M8 10.8V16M8 8h.01M12 16v-3.2c0-1.15.9-2 2-2s2 .85 2 2V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </a>
-                <a href="https://github.com/giorgiolombardo" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.22c0 4.51 2.87 8.33 6.84 9.68.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1.01.07 1.54 1.06 1.54 1.06.9 1.57 2.36 1.12 2.93.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.04 10.04 0 0 0 22 12.22C22 6.58 17.52 2 12 2z"/>
-                    </svg>
-                </a>
-                <a href="https://orcid.org/0009-0007-8488-8254" target="_blank" rel="noopener noreferrer" aria-label="ORCID">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path fill="currentColor" d="M12 2a10 10 0 1 0 .01 20.01A10 10 0 0 0 12 2zm-3.1 4.55a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9zM8.15 9.4h1.5v7.85h-1.5V9.4zm3.15 0h3.35c2.55 0 3.95 1.7 3.95 3.9 0 2.25-1.45 3.95-4 3.95H11.3V9.4zm1.5 1.25v5.35h1.7c1.55 0 2.55-1.05 2.55-2.67 0-1.6-1-2.68-2.55-2.68h-1.7z"/>
-                    </svg>
-                </a>
-            </nav>
-            <a class="footer-partner" href="https://ardillavioleta.es/" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                    <path fill="currentColor" d="M8.2 14.6c.2-2.4 1.3-4.4 3.2-5.2.7 1.3.6 2.4.2 3.2 1.1-.2 2.1.2 2.8 1.1.5.7.6 1.6.3 2.4-1.5.5-3.1.3-4.3-.4-.6 1.1-1.5 1.6-2.2 1.5-.3-.4 0-1.4 0-2.6z"/>
-                </svg>
-                <span>Featured on Ardilla Violeta</span>
-            </a>
-        </footer>
-    </div>
-
-    <div class="modal-overlay" id="servizi-overlay" hidden>
-        <div class="modal-panel servizi-dialog" id="servizi-dialog" role="dialog" aria-modal="true" aria-labelledby="servizi-dialog-title">
-            <button type="button" class="modal-close" id="close-servizi-x" aria-label="Chiudi">×</button>
-            <h2 id="servizi-dialog-title">ELENCO DEI SERVIZI OFFERTI</h2>
-            <p class="servizi-intro">gOWLsystem è la piattaforma e il bureau B2B specializzato nella trasformazione di dati fotogrammetrici e telerilevati in mappe di prescrizione agronomica (VRA), analisi di vigoria ad alta precisione e conformità documentale per il settore agricolo e territoriale.</p>
-            <ol class="servizi-list">
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>gOWL-Processing (Data Processing &amp; VRA Bureau)</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Ingestione di dataset fotogrammetrici grezzi (RGB e Multispettrali) da drone o satellite, con esecuzione della catena radiometrica e geometrica (ortomosaico, DSM/DTM e indici di vigoria).</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>Maschera Strict Canopy</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Elaborazione avanzata per l'isolamento della vegetazione attiva tramite l'esclusione automatica del suolo nudo e delle ombre (soglia a −30 cm).</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>Catasto-GIS Sync &amp; Targa Catastale</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Importazione dei fogli e particelle catastali ufficiali con sovrapposizione geometrica e calcolo automatico dei riferimenti catastali (Comune catastale, foglio, particella e confronto tra superficie catastale nominale e superficie reale colturale).</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>VRA Prescription Kit</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Generazione di mappe di prescrizione multi-formato (.shp, ISO-XML, GeoJSON, KML) a rateo variabile, ottimizzate per terminali ISOBUS e droni spanditori (es. DJI Agras).</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>Scheda Operatore VRA &amp; Istruzioni di Campo</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Generazione del documento operativo di sintesi per il driver della trattrice o il pilota del drone, contenente i dati catastali, le indicazioni di accesso e le tabelle di dosaggio per zona.</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>Storico Satellitare Retrospettivo (Fino a 5 Anni)</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Analisi e fusione di serie storiche di dati satellitari multispettrali ad alta risoluzione (Sentinel/Planet) per ricostruire il trend di vigoria, stress idrico e produttività dell'appezzamento fino ai 5 anni precedenti.</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>Full Agronomic Intelligence &amp; Stima Resa</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Modelli avanzati di analisi colturale, censimento di ceppi e fallanze, e stime quantitative della resa pre-raccolto/vendemmia.</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>Compliance, QdC &amp; Dossier Peritali</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Reportistica formattata per la compilazione del Quaderno di Campagna (QdC), la rendicontazione PAC (Eco-schema SRH01) e supporto geospaziale per perizie assicurative e stima danni.</p>
-                </li>
-                <li>
-                    <button type="button" class="servizio-row" aria-expanded="false">
-                        <span class="servizio-title"><strong>Check Finestre Operative Trattamento &amp; Deriva (Meteo-VRA)</strong></span>
-                    </button>
-                    <p class="servizio-text" hidden>Validazione in tempo reale delle condizioni microclimatiche locali (vento, bagnatura fogliare, rischio deriva ed evaporazione) integrate con le finestre di trattamento e la generazione dei file macchina per UAV/ISOBUS.</p>
-                </li>
-            </ol>
-            <p class="servizi-note">Condizioni &amp; Contatti: Preventivi personalizzati su richiesta (tariffe a progetto, a ettaro o a pacchetto stagionale).</p>
-            <button type="button" class="btn btn-secondary servizi-close" id="close-servizi">Chiudi</button>
         </div>
     </div>
+
+    <script src="meteo-widget.js?v=6" defer></script>
 
     <script src="beta-form.js" defer></script>
     <script>
@@ -540,43 +614,45 @@
                     if (p && typeof p.catch === 'function') p.catch(function () {});
                 });
             }
+        })();
+    </script>
+    <script>
+        (function () {
+            var root = document.getElementById("doc-carousel");
+            if (!root) return;
+            var slides = Array.prototype.slice.call(root.querySelectorAll(".doc-slide"));
+            var dots = Array.prototype.slice.call(root.querySelectorAll(".doc-dot"));
+            var counter = document.getElementById("doc-counter");
+            var prev = document.getElementById("doc-prev");
+            var next = document.getElementById("doc-next");
+            var index = 0;
 
-            var tabs = document.querySelectorAll('.g5-pill');
-            var panels = {
-                diagnostica: document.getElementById('panel-diagnostica'),
-                vra: document.getElementById('panel-vra')
-            };
-            var details = document.querySelectorAll('.g5-legend');
-            if (!tabs.length) return;
-
-            function activate(id) {
-                tabs.forEach(function (tab) {
-                    var on = tab.getAttribute('data-panel') === id;
-                    tab.classList.toggle('is-active', on);
-                    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+            function show(nextIndex) {
+                index = (nextIndex + slides.length) % slides.length;
+                slides.forEach(function (slide, i) {
+                    var on = i === index;
+                    slide.hidden = !on;
+                    slide.classList.toggle("is-active", on);
+                    slide.setAttribute("aria-hidden", on ? "false" : "true");
                 });
-                Object.keys(panels).forEach(function (key) {
-                    var panel = panels[key];
-                    if (!panel) return;
-                    if (key === id) {
-                        panel.hidden = false;
-                        panel.classList.add('is-active');
-                    } else {
-                        panel.hidden = true;
-                        panel.classList.remove('is-active');
-                    }
+                dots.forEach(function (dot, i) {
+                    var on = i === index;
+                    dot.classList.toggle("is-active", on);
+                    dot.setAttribute("aria-selected", on ? "true" : "false");
                 });
-                details.forEach(function (detail) {
-                    var on = detail.getAttribute('data-panel') === id;
-                    detail.hidden = !on;
-                    detail.classList.toggle('is-active', on);
-                });
+                if (counter) counter.textContent = (index + 1) + " / " + slides.length;
             }
 
-            tabs.forEach(function (tab) {
-                tab.addEventListener('click', function () {
-                    activate(tab.getAttribute('data-panel'));
+            if (prev) prev.addEventListener("click", function () { show(index - 1); });
+            if (next) next.addEventListener("click", function () { show(index + 1); });
+            dots.forEach(function (dot) {
+                dot.addEventListener("click", function () {
+                    show(Number(dot.getAttribute("data-goto") || 0));
                 });
+            });
+            root.addEventListener("keydown", function (event) {
+                if (event.key === "ArrowLeft") show(index - 1);
+                if (event.key === "ArrowRight") show(index + 1);
             });
         })();
     </script>
@@ -599,7 +675,9 @@
             function closeDialog() {
                 overlay.classList.remove("is-open");
                 overlay.hidden = true;
-                document.body.classList.remove("modal-open");
+                if (!document.querySelector(".modal-overlay.is-open")) {
+                    document.body.classList.remove("modal-open");
+                }
                 dialog.querySelectorAll(".servizio-row").forEach(function (row) {
                     row.setAttribute("aria-expanded", "false");
                     var text = row.nextElementSibling;
@@ -633,5 +711,109 @@
             });
         })();
     </script>
+
+
+
+
+    <script>
+        (function () {
+            var place = document.getElementById("meteo-place");
+            function capitalizeBergamo() {
+                if (!place || !place.textContent) return;
+                var next = place.textContent.replace(/\bbergamo\b/gi, "Bergamo");
+                if (next !== place.textContent) place.textContent = next;
+            }
+            capitalizeBergamo();
+            if (place && typeof MutationObserver === "function") {
+                new MutationObserver(capitalizeBergamo).observe(place, { childList: true, characterData: true, subtree: true });
+            }
+
+            function bindTool(opts) {
+                var overlay = document.getElementById(opts.overlay);
+                var dialog = document.getElementById(opts.dialog);
+                var closeX = document.getElementById(opts.closeX);
+                var openers = opts.openers.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+                var lastFocus = null;
+                if (!overlay || !dialog || !closeX || !openers.length) return null;
+
+                function isOpen() { return overlay.classList.contains("is-open"); }
+
+                function openDialog() {
+                    lastFocus = document.activeElement;
+                    overlay.hidden = false;
+                    overlay.classList.add("is-open");
+                    document.body.classList.add("modal-open");
+                    closeX.focus();
+                    if (typeof opts.onOpen === "function") opts.onOpen();
+                }
+
+                function closeDialog() {
+                    overlay.classList.remove("is-open");
+                    overlay.hidden = true;
+                    if (!document.querySelector(".modal-overlay.is-open")) {
+                        document.body.classList.remove("modal-open");
+                    }
+                    if (typeof opts.onClose === "function") opts.onClose();
+                    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+                    else if (openers[0]) openers[0].focus();
+                }
+
+                openers.forEach(function (btn) {
+                    btn.addEventListener("click", function (event) {
+                        event.preventDefault();
+                        openDialog();
+                    });
+                });
+                closeX.addEventListener("click", closeDialog);
+                overlay.addEventListener("click", function (event) {
+                    if (event.target === overlay) closeDialog();
+                });
+                document.addEventListener("keydown", function (event) {
+                    if (event.key === "Escape" && isOpen()) closeDialog();
+                });
+                return { open: openDialog, close: closeDialog, isOpen: isOpen };
+            }
+
+            var video = document.getElementById("viewer-demo");
+            var meteoTool = bindTool({
+                overlay: "meteo-tool-overlay",
+                dialog: "meteo-tool-dialog",
+                closeX: "close-meteo-tool-x",
+                openers: ["open-meteo-tool", "nav-meteo"]
+            });
+            var vraTool = bindTool({
+                overlay: "vra-tool-overlay",
+                dialog: "vra-tool-dialog",
+                closeX: "close-vra-tool-x",
+                openers: ["open-vra-tool", "nav-vra"],
+                onClose: function () {
+                    if (video) {
+                        video.pause();
+                    }
+                }
+            });
+
+            var playBtn = document.getElementById("play-viewer");
+            if (playBtn && video) {
+                playBtn.addEventListener("click", function (e) {
+                    if (vraTool && !vraTool.isOpen()) vraTool.open();
+                });
+            }
+            var viewerBeta = document.querySelector('#viewer a[href="#beta"]');
+            if (viewerBeta && vraTool) {
+                viewerBeta.addEventListener("click", function () { vraTool.close(); });
+            }
+
+            function openFromHash() {
+                var hash = (location.hash || "").replace("#", "");
+                if (hash === "finestre-operative" && meteoTool) meteoTool.open();
+                if ((hash === "viewer" || hash === "viewer-demo") && vraTool) vraTool.open();
+            }
+            openFromHash();
+            window.addEventListener("hashchange", openFromHash);
+        })();
+    </script>
+
+
 </body>
 </html>

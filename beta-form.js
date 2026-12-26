@@ -1,6 +1,6 @@
 /**
- * gOWLsystem-web — form Beta Tester (gowlsystem.com)
- * Invio diretto a Formspree → conferma a schermo (nessun login GitHub).
+ * gOWLsys — form prova parcella (gowlsystem.com)
+ * Invio diretto a Formspree → conferma a schermo.
  *
  * Configura l'endpoint in index.html (action del form) oppure in FORM_ENDPOINT sotto.
  */
@@ -78,13 +78,13 @@
         form.reset();
         showStatus(
           true,
-          "Richiesta inviata. Ti contatteremo all'email indicata con le istruzioni di accesso."
+          "Richiesta inviata. Ti ricontatteremo all'email indicata per la prova sulla parcella."
         );
       })
       .catch(function () {
         showStatus(
           false,
-          "Invio non riuscito. Riprova oppure scrivi a info@gowlsystem.com."
+          "Invio non riuscito. Riprova tra poco."
         );
       })
       .finally(function () {
